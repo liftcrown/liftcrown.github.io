@@ -1,17 +1,154 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LiftCrown</title>
-<link rel="stylesheet" href="style.css">
+<meta name="claude:search" content="Página de apresentação do LiftCrown, app de academia com um jogo de estratégia medieval. A pessoa conclui séries de supino na própria página, escolhe uma recompensa e vê uma vila 3D crescer. Mostra telas do app, estudos científicos, o que é grátis, dúvidas e como entrar no teste. Landing page escura, em verde de floresta e âmbar.">
+<meta name="description" content="App de academia com um jogo de estratégia medieval. Registre o treino, escolha a recompensa e veja o seu reino crescer. Grátis, em teste no Android e no iPhone.">
+<meta name="theme-color" content="#0B0D07">
+<link rel="icon" href="img/icone.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="lp.css">
 </head>
 <body>
+<nav>
+  <a class="marca" href="#topo"><img src="img/icone.webp" alt="" width="40" height="40">LiftCrown</a>
+  <div class="menu"><a href="#treino">Treino</a><a href="#reino">Reino</a><a href="#ciencia">Ciência</a><a href="#duvidas">Dúvidas</a></div>
+  <a class="bt p" href="#entrar">Entrar no teste</a>
+</nav>
+
+<header id="topo">
+  <div class="cena" aria-hidden="true"><div class="mundo" id="mundo"></div></div>
+  <div class="abre">
+    <h1>A série que você quase pulou ergue uma muralha</h1>
+    <p class="lead">O LiftCrown é um app de academia com um jogo de estratégia medieval dentro. Você registra o treino, escolhe a recompensa e volta para um reino maior.</p>
+    <section class="vidro demo" aria-label="Experimente um treino">
+      <div id="serie">
+        <img id="gif" src="img/ex-supino-reto-barra.webp" alt="Supino reto com barra em 3D" width="104" height="104">
+        <div class="dados"><b id="ex">Supino reto com barra</b><span id="carga">Série 1 de 6: 40&nbsp;kg&nbsp;×&nbsp;10</span><div class="pts" id="pts"></div></div>
+        <button id="ok" class="bt check" type="button" aria-label="Concluir série 1"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.6 4.5L19 7.5"/></svg></button>
+      </div>
+      <div id="premio" hidden>
+        <b>Treino concluído. Escolha a bênção do reino:</b>
+        <div class="ops">
+          <button type="button" data-t="Obras 15% mais rápidas por 12 horas."><img src="img/blessing-builders.png" alt=""><span>Pedreiros fortes<small>Obras 15% mais rápidas</small></span></button>
+          <button type="button" data-t="Mais 20% de pedra por 12 horas."><img src="img/res-stone.png" alt=""><span>Pedreira farta<small>+20% de pedra</small></span></button>
+          <button type="button" data-t="Ouro na hora: 2 horas da sua produção."><img src="img/res-gold.png" alt=""><span>Cofre do rei<small>Ouro na hora</small></span></button>
+        </div>
+      </div>
+      <div id="depois" hidden>
+        <p id="msg"></p>
+        <button id="mais" class="bt" type="button">Fazer o próximo treino</button>
+        <a id="fim" class="bt" href="#entrar" hidden>Fundar o meu de verdade</a>
+      </div>
+      <p id="aviso" aria-live="polite">Conclua as 6 séries e veja a vila mudar.</p>
+    </section>
+    <p class="mini"><a href="#entrar">Entrar no teste grátis</a> Android, iPhone e relógio Wear OS.</p>
+  </div>
+</header>
+
 <main>
-  <header><img src="icon.png" alt=""><a href="./">LiftCrown</a></header>
-  <h1>Erga seu reino medieval, construção por construção.</h1>
-  <p>LiftCrown é um jogo de estratégia para Android em que você funda uma vila, coleta recursos, evolui construções e treina tropas. Está em teste fechado.</p>
-  <footer><a href="privacidade.html">Política de privacidade</a><a href="excluir-conta.html">Excluir conta</a></footer>
+<section id="treino" class="faixa">
+  <div class="tit"><h2>Na academia, o jogo fica quieto</h2><p>Entre uma série e outra você só precisa de três coisas: o que fazer agora, quanto levantou da última vez e quanto falta de descanso.</p></div>
+  <div class="tres">
+    <dl>
+      <div><dt>A carga da última vez, na cara</dt><dd>O app mostra o seu melhor da sessão anterior e avisa quando você passou dele.</dd></div>
+      <div><dt>Descanso que se resolve sozinho</dt><dd>O cronômetro roda, fala com você e já mostra a próxima série com o peso.</dd></div>
+      <div><dt>Conta de anilha pronta</dt><dd>Diga o peso total. O app diz o que pôr de cada lado da barra.</dd></div>
+    </dl>
+    <img class="tela" src="img/t/sessao.webp" width="640" height="1385" loading="lazy" alt="Tela do treino em andamento: supino reto com barra, aquecimento feito e a primeira série de 80 quilos por 8 repetições concluída">
+    <dl>
+      <div><dt>Sem sinal no subsolo? Tudo bem</dt><dd>O treino fica no celular e sobe quando a internet volta.</dd></div>
+      <div><dt>O celular pode ficar no armário</dt><dd>No relógio Wear OS você conclui as séries, vê o descanso e os batimentos.</dd></div>
+      <div><dt>Tem planilha ou ficha de papel?</dt><dd>Mande a foto ao Claude, ChatGPT ou Gemini conectado à sua conta, e ele monta as rotinas no app.</dd></div>
+    </dl>
+  </div>
+  <div class="ex">
+    <p><b>431</b>exercícios ilustrados em 3D, com os músculos que cada um trabalha</p>
+    <figure><img src="img/ex-agachamento-livre.webp" loading="lazy" alt="" width="300" height="300"><figcaption>Agachamento livre</figcaption></figure>
+    <figure><img src="img/ex-levantamento-terra.webp" loading="lazy" alt="" width="300" height="300"><figcaption>Levantamento terra</figcaption></figure>
+    <figure><img src="img/ex-barra-fixa.webp" loading="lazy" alt="" width="300" height="300"><figcaption>Barra fixa</figcaption></figure>
+  </div>
+</section>
+
+<section id="reino" class="faixa verde">
+  <div class="tit"><h2>Fora dela, tem um reino esperando</h2><p>São 13 construções, da Serraria à Igreja, e um castelo que começa como uma torre sozinha.</p></div>
+  <ol class="castelos" id="castelos"></ol>
+  <div class="telas" tabindex="0" aria-label="Telas do jogo, role para o lado">
+    <figure><img class="tela" src="img/t/invasao.webp" width="640" height="1385" loading="lazy" alt="Tela da invasão bárbara, com 312 de 500 bárbaros derrotados pelo mundo"><figcaption><h3>Segure a invasão</h3>De sexta a domingo os bárbaros vêm, e o mundo inteiro divide a mesma meta.</figcaption></figure>
+    <figure><img class="tela" src="img/t/alianca.webp" width="640" height="1385" loading="lazy" alt="Tela da aliança, com 31 de 40 treinos da semana"><figcaption><h3>Treine em bando</h3>Até 20 reinos por aliança. Bateu a meta de treinos da semana, quem treinou ganha um baú.</figcaption></figure>
+    <figure><img class="tela" src="img/t/temporada.webp" width="640" height="1385" loading="lazy" alt="Tela da temporada Verão, no nível 7 de 30"><figcaption><h3>Suba na temporada</h3>30 dias e 30 níveis, cada um com um prêmio. Um treino rende mais que cinco vitórias.</figcaption></figure>
+    <figure><img class="tela" src="img/t/ranking.webp" width="640" height="1385" loading="lazy" alt="Tela do ranking semanal, em quarto lugar na divisão Prata"><figcaption><h3>Dispute a divisão</h3>Do Bronze ao Diamante, contra reinos do seu grupo, toda semana.</figcaption></figure>
+  </div>
+  <p class="nota">Telas do app com dados de exemplo.</p>
+</section>
+
+<section class="faixa volta">
+  <div>
+    <h2>Sumiu duas semanas? A vila esperou</h2>
+    <p>A sequência de treinos conta semanas, não dias, e é você que escolhe a meta: de 2 a 6 por semana.</p>
+    <ul>
+      <li><b>Descansar não quebra nada.</b> Dia sem treino é dia sem treino.</li>
+      <li><b>Voltar vale o dobro.</b> Depois de 14 dias parado, os 5 primeiros treinos dão bênção em dobro ao reino.</li>
+      <li><b>Semana leve também conta.</b> Ela deixa a sua Muralha 25% mais forte na invasão do fim de semana.</li>
+    </ul>
+  </div>
+  <img class="tela" src="img/t/sequencia.webp" width="640" height="1385" loading="lazy" alt="Tela da sequência: 6 semanas batendo a meta, com 2 de 3 treinos feitos nesta semana">
+</section>
+
+<section id="ciencia" class="faixa claro">
+  <div class="tit"><h2>Premiar a volta foi o que mais levou gente à academia</h2><p>Cientistas de 15 universidades testaram 54 programas com 61.293 alunos de uma rede de academias. O melhor de todos dava uma pequena recompensa a quem voltava depois de faltar.</p></div>
+  <div class="grade" role="img" aria-label="De 54 programas testados, cerca de 24 aumentaram as idas à academia e um deles, o que premiava a volta, foi o melhor" id="grade"></div>
+  <p class="leg">Cada quadrado é um programa. 45% deles aumentaram as idas semanais, entre 9% e 27%. O da coroa foi o melhor. <a href="https://doi.org/10.1038/s41586-021-04128-4">Milkman e outros, Nature, 2021</a></p>
+  <div class="est">
+    <div><b>16 estudos</b><p>Juntos, com 2.407 pessoas, mostraram que transformar exercício em jogo aumenta a atividade física, num efeito de pequeno a médio.</p><a href="https://doi.org/10.2196/26779">Mazeas e outros, JMIR, 2022</a></div>
+    <div><b>138 estudos</b><p>Com 19.951 pessoas: acompanhar o progresso ajuda a chegar na meta, e ajuda mais quando ele fica anotado.</p><a href="https://doi.org/10.1037/bul0000025">Harkin e outros, Psychological Bulletin, 2016</a></div>
+    <div><b>10 a 17%</b><p>Foi quanto o risco de morte, doença do coração, diabetes e câncer ficou menor entre quem treina força.</p><a href="https://doi.org/10.1136/bjsports-2021-105061">Momma e outros, British Journal of Sports Medicine, 2022</a></div>
+  </div>
+  <p class="limite"><b>O que esses estudos não provam:</b> nenhum deles testou o LiftCrown. O efeito dos jogos enfraquece com o tempo, e só 8% dos 54 programas ainda faziam diferença depois de 4 semanas de uso. O estudo de força mostra uma associação, não causa e efeito.</p>
+</section>
+
+<section class="faixa preco">
+  <div class="tit"><h2>Treinar é grátis, sem versão limitada</h2></div>
+  <div class="dois">
+    <div><h3>Você não paga por</h3><ul><li>Rotinas, histórico, gráficos e recordes</li><li>Os 431 exercícios</li><li>O app do relógio</li><li>Todo o reino, as alianças e a temporada</li></ul></div>
+    <div><h3>Pago, só se você quiser</h3><ul><li>Baús com recursos para a vila</li><li>Giros extras da roleta, com as chances à mostra</li><li>Uma terceira vaga de obra</li></ul><p>Anúncio só aparece quando você toca para assistir e ganhar um prêmio.</p></div>
+  </div>
+</section>
+
+<section id="entrar" class="convite">
+  <div class="carta">
+    <h2>O rei treina hoje. E você?</h2>
+    <p>O LiftCrown está em teste, e você pode entrar agora. É grátis.</p>
+    <div class="abas" role="group" aria-label="Qual é o seu celular?"><button type="button" id="b-android" aria-pressed="true">Android</button><button type="button" id="b-iphone" aria-pressed="false">iPhone</button></div>
+    <ol id="p-android">
+      <li><span>Entre no grupo de testadores com a conta Google do celular.</span><a class="bt" href="https://groups.google.com/g/liftcrown-testers" rel="noopener">Entrar no grupo</a></li>
+      <li><span>Na Google Play, toque em “Torne-se um testador”. Pode levar alguns minutos para liberar.</span><a href="https://play.google.com/apps/testing/com.liftcrown.app" rel="noopener">Aceitar o teste</a></li>
+      <li><span>Instale e funde o seu reino.</span><a href="https://play.google.com/store/apps/details?id=com.liftcrown.app" rel="noopener">Abrir na Google Play</a></li>
+    </ol>
+    <ol id="p-iphone" hidden>
+      <li><span>Abra o convite no iPhone. O TestFlight é o app de testes da Apple, e a página ajuda a instalar.</span><a class="bt" href="https://testflight.apple.com/join/MTGWW2at" rel="noopener">Instalar pelo TestFlight</a></li>
+      <li><span>Entre com a conta Apple ou Google e funde o seu reino.</span></li>
+    </ol>
+  </div>
+  <img src="img/rei.webp" loading="lazy" width="900" height="900" alt="O rei do LiftCrown, de armadura e coroa, com os braços erguidos diante de uma barra com anilhas">
+</section>
+
+<section id="duvidas" class="faixa duv">
+  <h2>Antes de você perguntar</h2>
+  <div>
+    <details open><summary>Preciso treinar para jogar?</summary><p>Não. A vila produz e as obras andam sozinhas, então dá para jogar sem pisar na academia. Quem treina ganha bênçãos e avança mais rápido.</p></details>
+    <details><summary>Qualquer treino vale recompensa?</summary><p>Musculação vale a partir de 20 minutos e 6 séries. Cardio, a partir de 15 minutos.</p></details>
+    <details><summary>Sou iniciante. Dá para começar do zero?</summary><p>Sim. Você diz o objetivo e quantos dias tem, e o app monta as primeiras rotinas. Se tiver alguma lesão ou condição de saúde, fale antes com um profissional.</p></details>
+    <details><summary>Quem vê os meus dados?</summary><p>Suas medidas e fotos do corpo só aparecem para você. Você entra no ranking de recordes só se quiser. O nome do reino, o nível e os pontos aparecem no ranking semanal. Os detalhes estão na <a href="https://liftcrown.com/privacidade.html">política de privacidade</a>.</p></details>
+    <details><summary>O que muda por ser um teste?</summary><p>O app recebe melhorias quase todo dia e pode ter falhas. No iPhone, algumas novidades chegam depois.</p></details>
+  </div>
+</section>
 </main>
+<footer><span>LiftCrown, para maiores de 18 anos.</span><a href="https://liftcrown.com/privacidade.html">Privacidade</a><a href="https://liftcrown.com/excluir-conta.html">Excluir conta</a></footer>
+<script src="vila.js"></script>
+<script src="lp.js"></script>
 </body>
 </html>
