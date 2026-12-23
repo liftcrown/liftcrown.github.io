@@ -24,7 +24,7 @@ $('ok').onclick=()=>{
   $('ok').setAttribute('aria-label',`Concluir série ${f+1}`);
   $('aviso').textContent=f===1?'Os pedreiros começaram no castelo. Faltam 2.':'Falta 1.';
 };
-$('premio').onclick=e=>{if(!e.target.closest('button'))return;troca(mundo,'verao-dia','Vila com o castelo ampliado e mais prédios');mostra('batismo');anima($('rei'),'pulo');castelo('Nível 17',78);$('aviso').textContent='Demonstração acelerada: no jogo, as obras levam tempo de verdade.';if(!leve)$('nome').focus({preventScroll:true})};
+$('premio').onclick=e=>{if(!e.target.closest('button'))return;troca(mundo,'verao-dia','Vila com o castelo ampliado e mais prédios');mostra('batismo');anima($('rei'),'pulo');castelo('Nível 17',78);$('aviso').textContent='No app, as obras continuam mesmo com ele fechado.';if(!leve)$('nome').focus({preventScroll:true})};
 $('batismo').onsubmit=e=>{e.preventDefault();
   const n=$('nome').value.trim()||'Pedra Alta';
   document.querySelector('.reino-nome').textContent=n;topo.classList.add('noite');troca(mundo,'verao-noite','Vila à noite, com as janelas acesas');mostra('fim');anima($('rei'),'pulo');
