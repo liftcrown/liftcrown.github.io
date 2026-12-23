@@ -33,9 +33,23 @@ $('batismo').onsubmit=e=>{e.preventDefault();
 
 // O celular fica parado e troca de tela conforme o texto no meio da janela.
 const telas=[...$('ap').children],passos=[...document.querySelectorAll('.passos article')];
-const olho=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&telas.forEach((t,i)=>t.classList.toggle('on',i===passos.indexOf(e.target)))),{rootMargin:'-50% 0px -50% 0px'});
+const soltas=[...document.querySelector('.soltas').children];
+const passo=n=>[telas,soltas].forEach(l=>l.forEach((t,i)=>t.classList.toggle('on',i===n)));
+const olho=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&passo(passos.indexOf(e.target))),{rootMargin:'-50% 0px -50% 0px'});
 passos.forEach(p=>olho.observe(p));
-const barra=()=>$('nav').classList.toggle('sol',scrollY>30);addEventListener('scroll',barra,{passive:true});barra();
+// O menu some ao descer e volta ao subir ou quando o teclado chega nele.
+let antes=scrollY,quadro=0;const nav=$('nav');
+const barra=()=>{quadro=0;const y=scrollY;nav.classList.toggle('sol',y>30);
+  if(y<140||y<antes-4)nav.classList.remove('some');else if(y>antes+4&&!nav.querySelector(':focus-visible'))nav.classList.add('some');
+  antes=y;nav.style.setProperty('--lido',(y/Math.max(1,document.documentElement.scrollHeight-innerHeight)).toFixed(4))};
+addEventListener('scroll',()=>{quadro||=requestAnimationFrame(barra)},{passive:true});barra();nav.addEventListener('focusin',()=>nav.classList.remove('some'));
+
+// Com mouse: o botão é puxado pelo ponteiro, a cena da abertura ganha profundidade e o rei se anima.
+if(!calma&&matchMedia('(hover:hover)').matches){
+  document.querySelectorAll('.bt').forEach(b=>{b.addEventListener('pointermove',e=>{const q=b.getBoundingClientRect();b.style.translate=`${((e.clientX-q.left)/q.width-.5)*12}px ${((e.clientY-q.top)/q.height-.5)*8}px`});b.addEventListener('pointerleave',()=>b.style.translate='')});
+  const cena=document.querySelector('.cena');topo.addEventListener('pointermove',e=>{cena.style.setProperty('--px',(e.clientX/innerWidth*2-1).toFixed(3));cena.style.setProperty('--py',(e.clientY/innerHeight*2-1).toFixed(3))},{passive:true});
+  $('ok').addEventListener('pointerenter',()=>anima($('rei'),'pulo'));
+}
 
 // O mapa de hoje, pelo mesmo calendário do jogo.
 const nomes={verao:'verão',outono:'outono',inverno:'inverno',primavera:'primavera',natal:'Natal'},d=new Date(),md=(d.getMonth()+1)*100+d.getDate();
