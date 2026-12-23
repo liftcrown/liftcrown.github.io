@@ -19,17 +19,17 @@ $('ok').onclick=()=>{
   if(f>2)return;
   $('ok').classList.remove('pede');$('pts').children[++f].className='k';$('linhas').children[f].className='k';if(f<3)$('linhas').children[f+1].className='v';anima($('rei'),'pulo');castelo('Subindo para o 13',[0,34,67,96][f]);
   if(f===1){['verao-dia-3o','verao-dia-4','verao-dia','verao-noite'].forEach(pega);troca(mundo,'verao-dia-3o','Vila com o castelo em obra')}
-  if(f===3){setTimeout(()=>{mostra('premio');$('aviso').textContent='No app também é assim: um treino, uma escolha.';$('premio').querySelector('button').focus({preventScroll:true})},350);return}
+  if(f===3){setTimeout(()=>{mostra('premio');$('aviso').textContent='No app, você escolhe uma dessas a cada treino que vale bênção.';$('premio').querySelector('button').focus({preventScroll:true})},350);return}
   $('carga').textContent=`Série ${f+1} de 3: ${cargas[f]}`.replace(/(\d) kg × /,'$1\u00a0kg\u00a0×\u00a0');
   $('ok').setAttribute('aria-label',`Concluir série ${f+1}`);
-  $('aviso').textContent=f===1?'Os pedreiros começaram no castelo. Faltam 2.':'Só mais uma.';
+  $('aviso').textContent=f===1?'Os pedreiros começaram no castelo. Faltam 2.':'Falta 1.';
 };
 $('premio').onclick=e=>{if(!e.target.closest('button'))return;troca(mundo,'verao-dia','Vila com o castelo ampliado e mais prédios');mostra('batismo');anima($('rei'),'pulo');castelo('Nível 17',78);$('aviso').textContent='Demonstração acelerada: no jogo, as obras levam tempo de verdade.';if(!leve)$('nome').focus({preventScroll:true})};
 $('batismo').onsubmit=e=>{e.preventDefault();
   const n=$('nome').value.trim()||'Pedra Alta';
   document.querySelector('.reino-nome').textContent=n;topo.classList.add('noite');troca(mundo,'verao-noite','Vila à noite, com as janelas acesas');mostra('fim');anima($('rei'),'pulo');
-  $('h-carta').textContent=`${n} espera por você`;$('p-carta').textContent='Entre no teste, que é grátis, e use esse nome quando fundar o seu reino no app.';
-  $('aviso').textContent='A noite caiu e as janelas acenderam. No app, o reino segue o seu horário.';$('fim').querySelector('a').focus({preventScroll:true})};
+  $('h-carta').textContent=`Leve ${n} para o app`;$('p-carta').textContent='Entre no teste, que é grátis, e use esse nome quando criar o seu reino.';
+  $('aviso').textContent='No app, a vila também muda de dia para noite.';$('fim').querySelector('a').focus({preventScroll:true})};
 
 // O celular fica parado e troca de tela conforme o texto no meio da janela.
 const telas=[...$('ap').children],passos=[...document.querySelectorAll('.passos article')];
