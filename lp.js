@@ -40,9 +40,23 @@ passos.forEach(p=>olho.observe(p));
 // O menu some ao descer e volta ao subir ou quando o teclado chega nele.
 let antes=scrollY,quadro=0;const nav=$('nav');
 const barra=()=>{quadro=0;const y=scrollY;nav.classList.toggle('sol',y>30);
-  if(y<140||y<antes-4)nav.classList.remove('some');else if(y>antes+4&&!nav.querySelector(':focus-visible'))nav.classList.add('some');
-  antes=y;nav.style.setProperty('--lido',(y/Math.max(1,document.documentElement.scrollHeight-innerHeight)).toFixed(4))};
+  if(y<140||y<antes-4)nav.classList.remove('some');else if(y>antes+4&&!nav.classList.contains('aberto')&&!nav.querySelector(':focus-visible'))nav.classList.add('some');
+  antes=y;$('lido').style.setProperty('--lido',(y/Math.max(1,document.documentElement.scrollHeight-innerHeight)).toFixed(4))};
 addEventListener('scroll',()=>{quadro||=requestAnimationFrame(barra)},{passive:true});barra();nav.addEventListener('focusin',()=>nav.classList.remove('some'));
+
+// A barra pega a cor da seção e a muralha desliza até o item atual, ou até o que está sob o mouse.
+const links=[...$('menu').querySelectorAll('a')],ameia=$('ameia');let atual;
+const marca=a=>{ameia.classList.toggle('on',!!a);if(!a)return;ameia.style.translate=a.offsetLeft+15+'px';ameia.style.width=a.offsetWidth-30+'px'};
+const cores={verao:['#12301B'],outono:['#4A2208',0],atlas:['#20160D',0],inverno:['#1B3048',1],primavera:['#54242E',1],hoje:['#3A0D0D',2],duv:['#2E2015',3],convite:['#4A2A08']};
+const lugar=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const c=cores[[...e.target.classList].find(k=>cores[k])];nav.style.setProperty('--cor',c[0]);atual=links[c[1]];links.forEach(l=>l===atual?l.setAttribute('aria-current','true'):l.removeAttribute('aria-current'));marca(atual)}),{rootMargin:'-30% 0px -70% 0px'});
+document.querySelectorAll('#topo,main>section').forEach(e=>lugar.observe(e));
+links.forEach(l=>l.addEventListener('pointerenter',()=>marca(l)));$('menu').addEventListener('pointerleave',()=>marca(atual));
+
+// Menu do celular: abre, fecha no Esc, no toque fora e ao escolher.
+const menu=v=>{nav.classList.toggle('aberto',v);$('abre').setAttribute('aria-expanded',v);$('abre').setAttribute('aria-label',v?'Fechar menu':'Abrir menu')};
+$('abre').onclick=()=>menu(!nav.classList.contains('aberto'));links.forEach(l=>l.addEventListener('click',()=>menu(false)));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('aberto')){menu(false);$('abre').focus()}});
+document.addEventListener('pointerdown',e=>{if(!nav.contains(e.target))menu(false)});
 
 // Com mouse: o botão é puxado pelo ponteiro, a cena da abertura ganha profundidade e o rei se anima.
 if(!calma&&matchMedia('(hover:hover)').matches){
@@ -91,6 +105,7 @@ if(!calma)document.querySelectorAll('canvas').forEach(c=>{
 });
 
 const aba=q=>['android','iphone'].forEach(s=>{$('p-'+s).hidden=s!==q;$('b-'+s).setAttribute('aria-pressed',s===q)});
+document.querySelectorAll('[data-aba]').forEach(a=>a.addEventListener('click',()=>aba(a.dataset.aba)));
 $('b-android').onclick=()=>aba('android');$('b-iphone').onclick=()=>aba('iphone');
 if(/iphone|ipad|ipod/i.test(navigator.userAgent))aba('iphone');
 }
