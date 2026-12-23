@@ -8,22 +8,26 @@ const troca=async(el,n,alt)=>{
   const velhos=[...el.children];i.className='entra';el.append(i);setTimeout(()=>velhos.forEach(v=>v.remove()),calma?0:1300);
 };
 
+// Repete uma animação curta: o pulo do rei, o salto de um cartão.
+const anima=(e,c)=>{e.classList.remove(c);void e.offsetWidth;e.classList.add(c)};
+const castelo=(t,p)=>{$('nv').textContent=t;$('tr').style.width=p+'%';anima(document.querySelector('.s1'),'pula')};
+
 // Demonstração: três séries, uma bênção, um nome.
 const topo=$('topo'),mundo=$('mundo'),cargas=['60 kg × 10','80 kg × 8','85 kg × 6'];let f=0;
 const mostra=q=>['serie','premio','batismo','fim'].forEach(i=>$(i).hidden=i!==q);
 $('ok').onclick=()=>{
   if(f>2)return;
-  $('ok').classList.remove('pede');$('pts').children[++f].className='k';
+  $('ok').classList.remove('pede');$('pts').children[++f].className='k';$('linhas').children[f].className='k';if(f<3)$('linhas').children[f+1].className='v';anima($('rei'),'pulo');castelo('Subindo para o 13',[0,34,67,96][f]);
   if(f===1){['verao-dia-3o','verao-dia-4','verao-dia','verao-noite'].forEach(pega);troca(mundo,'verao-dia-3o','Vila com o castelo em obra')}
   if(f===3){setTimeout(()=>{mostra('premio');$('aviso').textContent='No app também é assim: um treino, uma escolha.';$('premio').querySelector('button').focus({preventScroll:true})},350);return}
   $('carga').textContent=`Série ${f+1} de 3: ${cargas[f]}`.replace(/(\d) kg × /,'$1\u00a0kg\u00a0×\u00a0');
   $('ok').setAttribute('aria-label',`Concluir série ${f+1}`);
   $('aviso').textContent=f===1?'Os pedreiros começaram no castelo. Faltam 2.':'Só mais uma.';
 };
-$('premio').onclick=e=>{if(!e.target.closest('button'))return;troca(mundo,'verao-dia','Vila com o castelo ampliado e mais prédios');mostra('batismo');$('aviso').textContent='Demonstração acelerada: no jogo, as obras levam tempo de verdade.';if(!leve)$('nome').focus({preventScroll:true})};
+$('premio').onclick=e=>{if(!e.target.closest('button'))return;troca(mundo,'verao-dia','Vila com o castelo ampliado e mais prédios');mostra('batismo');anima($('rei'),'pulo');castelo('Nível 17',78);$('aviso').textContent='Demonstração acelerada: no jogo, as obras levam tempo de verdade.';if(!leve)$('nome').focus({preventScroll:true})};
 $('batismo').onsubmit=e=>{e.preventDefault();
   const n=$('nome').value.trim()||'Pedra Alta';
-  document.querySelector('.reino-nome').textContent=n;topo.classList.add('noite');troca(mundo,'verao-noite','Vila à noite, com as janelas acesas');mostra('fim');
+  document.querySelector('.reino-nome').textContent=n;topo.classList.add('noite');troca(mundo,'verao-noite','Vila à noite, com as janelas acesas');mostra('fim');anima($('rei'),'pulo');
   $('h-carta').textContent=`${n} espera por você`;$('p-carta').textContent='Entre no teste, que é grátis, e use esse nome quando fundar o seu reino no app.';
   $('aviso').textContent='A noite caiu e as janelas acenderam. No app, o reino segue o seu horário.';$('fim').querySelector('a').focus({preventScroll:true})};
 
@@ -35,7 +39,7 @@ const barra=()=>$('nav').classList.toggle('sol',scrollY>30);addEventListener('sc
 
 // O mapa de hoje, pelo mesmo calendário do jogo.
 const nomes={verao:'verão',outono:'outono',inverno:'inverno',primavera:'primavera',natal:'Natal'},d=new Date(),md=(d.getMonth()+1)*100+d.getDate();
-let est=md>=1220||md<=106?'natal':md>=1201||md<=320?'verao':md<=531?'outono':md<=831?'inverno':'primavera',hora=d.getHours()>=18||d.getHours()<6?'noite':'dia';
+let est=md>=1220||md<=106?'natal':md>=1201||md<=320?'verao':md<=531?'outono':md<=831?'inverno':'primavera',hora='dia',mexeu=false;
 const pinta=()=>{
   const seca=est==='primavera';if(seca)hora='dia';
   $('estacoes').dataset.e=est;$('estacoes').dataset.hora=hora;
@@ -44,9 +48,20 @@ const pinta=()=>{
 };
 const mapa=()=>{pinta();troca($('mapa'),`${est}-${hora}`,`A vila do LiftCrown: ${nomes[est]}, de ${hora}`)};
 $('h-hoje').textContent=`Agora é ${nomes[est]} no reino`;pinta();
-$('est').onclick=e=>{const b=e.target.closest('button');if(b){est=b.dataset.e;mapa()}};
-$('hora').onclick=e=>{const b=e.target.closest('button');if(b){hora=b.dataset.h;mapa()}};
-new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){o.disconnect();if(`${est}-${hora}`!=='natal-noite')mapa()}},{rootMargin:'500px'}).observe($('mapa'));
+$('est').onclick=e=>{const b=e.target.closest('button');if(b){mexeu=true;est=b.dataset.e;mapa()}};
+$('hora').onclick=e=>{const b=e.target.closest('button');if(b){mexeu=true;hora=b.dataset.h;mapa()}};
+new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){o.disconnect();if(est!=='natal')mapa()}},{rootMargin:'500px'}).observe($('mapa'));
+// A seção começa de dia e anoitece sozinha, uma vez.
+new IntersectionObserver((es,o)=>{if(!es.some(e=>e.isIntersecting))return;o.disconnect();if(est!=='primavera')setTimeout(()=>{if(!mexeu){hora='noite';mapa()}},1500)},{threshold:.55}).observe($('mapa'));
+
+// Onda no toque e check que se desenha.
+if(!calma)document.addEventListener('click',e=>{const b=e.target.closest('.bt,.check');if(!b)return;b.animate([{outline:'0 solid rgba(255,214,130,.8)',outlineOffset:'0px'},{outline:'3px solid rgba(255,214,130,0)',outlineOffset:'18px'}],{duration:520,easing:'ease-out'});b.querySelector('path')?.animate([{strokeDasharray:'1',strokeDashoffset:1},{strokeDasharray:'1',strokeDashoffset:0}],{duration:380,easing:'ease-out'})});
+
+// Números que sobem quando aparecem.
+if(!calma){const conta=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;conta.unobserve(e.target);const n=+e.target.dataset.sobe,t0=performance.now();const q=t=>{const k=Math.min(1,(t-t0)/1100);e.target.textContent=Math.round(n*(1-(1-k)**4));if(k<1)requestAnimationFrame(q)};requestAnimationFrame(q)}),{threshold:.6});document.querySelectorAll('[data-sobe]').forEach(e=>conta.observe(e))}
+
+// Cartões inclinam e pegam luz perto do ponteiro.
+if(!calma&&matchMedia('(hover:hover)').matches)document.querySelectorAll('.cartas article,.quadro article').forEach(c=>c.addEventListener('pointermove',e=>{const q=c.getBoundingClientRect(),x=(e.clientX-q.left)/q.width,y=(e.clientY-q.top)/q.height;c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%');c.style.setProperty('--ry',(x-.5)*5+'deg');c.style.setProperty('--rx',(.5-y)*5+'deg')}));
 
 // Neve, pétalas e vaga-lumes: poucos, e só quando a seção está na tela.
 if(!calma)document.querySelectorAll('canvas').forEach(c=>{
